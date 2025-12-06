@@ -8,3 +8,7 @@
 
 MODULE = Mytest		PACKAGE = Mytest		
 
+void
+hello()
+  CODE:
+  printf("Hello, world!\n");
