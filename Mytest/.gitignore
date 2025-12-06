@@ -1,0 +1,4 @@
+/blib
+*.bs
+*.o
+pm_to_blib
