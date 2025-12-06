@@ -175,6 +175,27 @@ XS_EUPXS(XS_Mytest_hello)
     XSRETURN_EMPTY;
 }
 
+
+XS_EUPXS(XS_Mytest_is_even); /* prototype to pass -Wmissing-prototypes */
+XS_EUPXS(XS_Mytest_is_even)
+{
+    dVAR; dXSARGS;
+    if (items != 1)
+       croak_xs_usage(cv,  "input");
+    {
+	int	input = (int)SvIV(ST(0))
+;
+	int	RETVAL;
+	dXSTARG;
+#line 20 "Mytest.xs"
+     RETVAL = (input % 2 == 0);
+#line 193 "Mytest.c"
+	XSprePUSH;
+	PUSHi((IV)RETVAL);
+    }
+    XSRETURN(1);
+}
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -204,6 +225,7 @@ XS_EXTERNAL(boot_Mytest)
 #endif
 
         newXS_deffile("Mytest::hello", XS_Mytest_hello);
+        newXS_deffile("Mytest::is_even", XS_Mytest_is_even);
 #if PERL_VERSION_LE(5, 21, 5)
 #  if PERL_VERSION_GE(5, 9, 0)
     if (PL_unitcheckav)

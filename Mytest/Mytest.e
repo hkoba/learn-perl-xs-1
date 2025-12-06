@@ -33128,6 +33128,35 @@ static void XS_Mytest_hello(PerlInterpreter* my_perl __attribute__((unused)), CV
 }
 
 
+static void XS_Mytest_is_even(PerlInterpreter* my_perl __attribute__((unused)), CV* cv __attribute__((unused)));
+static void XS_Mytest_is_even(PerlInterpreter* my_perl __attribute__((unused)), CV* cv __attribute__((unused)))
+{
+    struct Perl___notused_struct; SV **sp = (my_perl->Istack_sp); Stack_off_t ax = Perl_POPMARK(my_perl); SV **mark = (my_perl->Istack_base) + ax++; Stack_off_t items = (Stack_off_t)(sp - mark);
+    if (items != 1)
+       Perl_croak_xs_usage(cv, "input");
+    {
+ int input = (int)Perl_SvIV(my_perl, (my_perl->Istack_base)[ax + (0)])
+;
+ int RETVAL;
+ SV * const targ = (((my_perl->Iop)->op_private & 0x04) ? ((my_perl->Icurpad)[(my_perl->Iop)->op_targ]) : Perl_sv_newmortal(my_perl));
+# 20 "Mytest.xs"
+     RETVAL = (input % 2 == 0);
+# 193 "Mytest.c"
+ (sp = (my_perl->Istack_base) + ax - 1);
+ do { do { IV TARGi_iv = (IV)RETVAL; if (__builtin_expect(((bool) ((((targ)->sv_flags & (0xff|(0x08000000|0x00010000|0x00000800|0x01000000 |0x00800000|0x10000000)|0x80000000)) == SVt_IV) & (1 ? !(((bool) (__builtin_expect(((bool) ((my_perl->Itainted))),(0))))) : 1))),(1))) { 
+# 194 "Mytest.c" 3 4
+((void) (0))
+# 194 "Mytest.c"
+; (targ)->sv_flags |= (0x00000100|0x00001000); targ->sv_u.svu_iv = TARGi_iv; } else Perl_sv_setiv_mg(my_perl, targ,TARGi_iv); } while (0); (*++sp = (targ)); } while (0);
+    }
+    do { const IV tmpXSoff = (1); 
+# 196 "Mytest.c" 3 4
+   ((void) (0))
+# 196 "Mytest.c"
+   ; (my_perl->Istack_sp) = (my_perl->Istack_base) + ax + (tmpXSoff - 1); return; } while (0);
+}
+
+
 
 
 void boot_Mytest(PerlInterpreter* my_perl __attribute__((unused)), CV* cv __attribute__((unused)));
@@ -33156,6 +33185,7 @@ void boot_Mytest(PerlInterpreter* my_perl __attribute__((unused)), CV* cv __attr
 
 
         Perl_newXS_deffile(my_perl, "Mytest::hello",XS_Mytest_hello);
+        Perl_newXS_deffile(my_perl, "Mytest::is_even",XS_Mytest_is_even);
 
 
 
